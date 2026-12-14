@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin · Tower Auction</title>
+  <meta name="description" content="Post auctions and see who is bidding." />
+  <meta name="theme-color" content="#0b1a2e" />
+  <meta property="og:title" content="Admin · Tower Auction" />
+  <meta property="og:description" content="Post auctions and see who is bidding." />
+  <link rel="icon" href="images/ptc-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=cd8e7ca205" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__brand" aria-label="Tower Auction home">
+      <span class="logo-mark"></span>
+      <span class="nav__name">Tower Auction<small>Princeton Tower Club</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#auctions">Auctions</a>
+      <a href="index.html#bids">Your bids</a>
+      <a href="index.html#how">How it works</a>
+      <a href="admin.html" data-admin-link hidden>Admin</a>
+      <a href="login.html?next=index.html" class="nav__cta" data-nav-account>Sign in</a>
+    </nav>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" aria-hidden="true">
+    <div class="menu__inner">
+      <nav class="menu__links" aria-label="Mobile">
+        <a href="index.html#auctions"><i>01</i>Auctions</a>
+        <a href="index.html#bids"><i>02</i>Your bids</a>
+        <a href="index.html#how"><i>03</i>How it works</a>
+        <a href="login.html?next=index.html"><i>04</i>Account</a>
+        <a href="admin.html" data-admin-link hidden><i>05</i>Admin</a>
+      </nav>
+      <div class="menu__foot">
+        <span>Anonymous bidding · Live alerts</span>
+        <span class="menu__125">Princeton Tower Club</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="page-hero page-hero--short au-hero-admin">
+      <div class="page-hero__pattern"></div>
+      <div class="page-hero__giant" aria-hidden="true">Sold</div>
+      <div class="container">
+        <p class="eyebrow eyebrow--light" data-fade>Tower Auction · Admin</p>
+        <h1 class="page-hero__title rise">Run the <br /><em>room.</em></h1>
+        <div class="page-hero__row">
+          <p class="page-hero__lede" data-fade>Post an item, set how long it runs, and see who’s bidding. Only admins can open this page.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-gate>
+      <div class="container"><p class="mk-muted mk-status" data-gate-text>Checking your account…</p></div>
+    </section>
+
+    <div data-admin hidden>
+      <!-- POST AN ITEM -->
+      <section class="section" id="new">
+        <div class="container mk-request">
+          <div class="section-head mk-request__head">
+            <p class="eyebrow"><span class="num">01</span>New Auction</p>
+            <h2 class="display">Post an <em>item.</em></h2>
+            <p class="lede">Say what you’re auctioning and how long bidding stays open. It goes live as soon as you post it, unless you set a later start.</p>
+          </div>
+          <div class="mk-request__panel">
+            <form class="form-card" data-new novalidate>
+              <label class="field"><input type="text" name="title" required maxlength="120" placeholder=" " /><span>What are you auctioning?</span></label>
+              <label class="field"><input type="text" name="type" maxlength="40" placeholder=" " list="au-types" /><span>Type (for example Merch, Experience, Service)</span></label>
+              <datalist id="au-types"><option value="Merch"></option><option value="Experience"></option><option value="Service"></option><option value="Food &amp; drink"></option><option value="Tickets"></option></datalist>
+              <label class="field"><textarea name="desc" maxlength="1000" placeholder=" "></textarea><span>Description (optional)</span></label>
+              <div class="field-row">
+                <label class="field"><input type="number" name="start" required min="0.01" step="any" inputmode="decimal" placeholder=" " value="10" /><span>Starting bid ($)</span></label>
+                <label class="field"><input type="number" name="inc" required min="0.01" step="any" inputmode="decimal" placeholder=" " value="5" /><span>Minimum raise ($)</span></label>
+              </div>
+              <div class="au-how-long">
+                <p class="au-label">How long does bidding stay open?</p>
+                <div class="mk-chips" data-durations>
+                  <button type="button" data-minutes="60">1 hour</button>
+                  <button type="button" data-minutes="360">6 hours</button>
+                  <button type="button" data-minutes="1440" aria-pressed="true">1 day</button>
+                  <button type="button" data-minutes="4320">3 days</button>
+                  <button type="button" data-minutes="10080">1 week</button>
+                </div>
+                <div class="field-row">
+                  <label class="field"><input type="number" name="amount" required min="1" step="1" inputmode="numeric" placeholder=" " value="1" /><span>Length</span></label>
+                  <label class="field field--select"><select name="unit" required><option value="1">Minutes</option><option value="60">Hours</option><option value="1440" selected>Days</option></select><span>Unit</span></label>
+                </div>
+              </div>
+              <label class="field"><input type="datetime-local" name="opens" placeholder=" " /><span>Start later (optional)</span></label>
+              <label class="field"><input type="url" name="image" maxlength="500" placeholder=" " /><span>Link to a photo (optional, https://)</span></label>
+              <p class="auth__error" role="alert" data-new-error></p>
+              <button class="btn btn--ink" type="submit"><span data-new-button>Post auction</span></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUCTIONS -->
+      <section class="section section--tint" id="run">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow"><span class="num">02</span>Your Auctions</p>
+            <h2 class="display">Who’s <em>bidding.</em></h2>
+          </div>
+          <div class="stack" data-auctions></div>
+        </div>
+      </section>
+
+      <!-- PEOPLE + SETTINGS -->
+      <section class="section" id="people">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow"><span class="num">03</span>People</p>
+            <h2 class="display">Who’s <em>in.</em></h2>
+          </div>
+          <div class="dash">
+            <div class="box">
+              <div class="box__head"><h3>Accounts</h3><span data-people-count></span></div>
+              <div data-people></div>
+            </div>
+            <div class="box">
+              <div class="box__head"><h3>Join code</h3><span data-code-state></span></div>
+              <p class="mk-muted">Set a code and only people who know it can create an account. Leave it empty to let anyone sign up.</p>
+              <form class="au-code" data-code novalidate>
+                <label class="field"><input type="text" name="code" maxlength="40" placeholder=" " autocomplete="off" /><span>Join code</span></label>
+                <button class="btn btn--ink" type="submit"><span>Save</span></button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="mk-toast" role="status" aria-live="polite" data-toast></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="logo-mark logo-mark--lg"></span>
+        <p class="footer__tag">Bid early,<br /><em>bid often.</em></p>
+      </div>
+      <div>
+        <h4>Auctions</h4>
+        <p><a href="index.html#auctions">On the block</a><br /><a href="index.html#bids">Your bids</a><br /><a href="index.html#how">How it works</a></p>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <p><a href="login.html?next=index.html">Sign in</a><br /><a href="login.html?next=index.html&amp;mode=signup">Create account</a><br /><a href="admin.html" data-admin-link hidden>Admin</a></p>
+      </div>
+      <div>
+        <h4>The Club</h4>
+        <p>Princeton Tower Club<br />13 Prospect Avenue<br />Princeton, NJ</p>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true"><span>B</span><span>i</span><span>d</span><span>s</span></div>
+    <div class="container footer__base">
+      <span>Anonymous bidding · Live alerts</span>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js?v=cd8e7ca205"></script>
+  <script src="js/member.js?v=cd8e7ca205"></script>
+  <script src="js/site.js?v=cd8e7ca205"></script>
+  <script src="js/admin.js?v=cd8e7ca205"></script>
+</body>
+</html>

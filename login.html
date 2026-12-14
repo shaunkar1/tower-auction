@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign In · Tower Auction</title>
+  <meta name="description" content="Sign in or create an account to bid in Tower Auction." />
+  <meta name="theme-color" content="#0b1a2e" />
+  <meta property="og:title" content="Sign In · Tower Auction" />
+  <meta property="og:description" content="Sign in or create an account to bid in Tower Auction." />
+  <link rel="icon" href="images/ptc-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=cd8e7ca205" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__brand" aria-label="Tower Auction home">
+      <span class="logo-mark"></span>
+      <span class="nav__name">Tower Auction<small>Princeton Tower Club</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#auctions">Auctions</a>
+      <a href="index.html#bids">Your bids</a>
+      <a href="index.html#how">How it works</a>
+      <a href="admin.html" data-admin-link hidden>Admin</a>
+      <a href="login.html?next=index.html" class="nav__cta" data-nav-account>Sign in</a>
+    </nav>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" aria-hidden="true">
+    <div class="menu__inner">
+      <nav class="menu__links" aria-label="Mobile">
+        <a href="index.html#auctions"><i>01</i>Auctions</a>
+        <a href="index.html#bids"><i>02</i>Your bids</a>
+        <a href="index.html#how"><i>03</i>How it works</a>
+        <a href="login.html?next=index.html"><i>04</i>Account</a>
+        <a href="admin.html" data-admin-link hidden><i>05</i>Admin</a>
+      </nav>
+      <div class="menu__foot">
+        <span>Anonymous bidding · Live alerts</span>
+        <span class="menu__125">Princeton Tower Club</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="auth">
+      <div class="page-hero__pattern"></div>
+      <div class="page-hero__giant" aria-hidden="true">Bids</div>
+      <div class="container auth__inner">
+        <div class="auth__copy">
+          <p class="eyebrow eyebrow--light" data-fade>Tower Auction</p>
+          <h1 class="page-hero__title rise">Grab a <br /><em>paddle.</em></h1>
+          <p class="page-hero__lede" data-fade>Sign in to bid. Other bidders only ever see your paddle number. Your name and email go to the organizers, so they can reach you if you win.</p>
+          <a class="auth__back" href="index.html" data-fade>← Back to the auctions</a>
+        </div>
+
+        <div class="auth__panel" data-fade>
+          <form class="form-card auth__card" data-auth novalidate>
+            <div class="mk-seg" role="group" aria-label="Sign in or create an account">
+              <button type="button" data-mode="signin" aria-pressed="true">Sign in</button>
+              <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+            </div>
+            <h3 data-auth-title>Welcome back.</h3>
+            <p data-auth-lede>Enter your email and password.</p>
+            <div class="field-row" data-signup-only>
+              <label class="field"><input type="text" name="first" placeholder=" " autocomplete="given-name" maxlength="40" /><span>First name</span></label>
+              <label class="field"><input type="text" name="last" placeholder=" " autocomplete="family-name" maxlength="40" /><span>Last name</span></label>
+            </div>
+            <label class="field"><input type="email" name="email" required placeholder=" " autocomplete="email" maxlength="120" /><span>Email</span></label>
+            <label class="field"><input type="password" name="password" required placeholder=" " autocomplete="current-password" maxlength="72" /><span>Password</span></label>
+            <label class="field" data-signup-only data-code-field hidden><input type="text" name="code" placeholder=" " autocomplete="off" maxlength="40" /><span>Join code from the organizers</span></label>
+            <label class="au-check" data-signup-only><input type="checkbox" name="emails" checked /><span>Email me when I’m outbid or when I win</span></label>
+            <p class="auth__error" role="alert" data-auth-error></p>
+            <button class="btn btn--ink" type="submit"><span data-auth-button>Sign in</span></button>
+            <p class="auth__fine">Pick a password you don’t use anywhere else. We keep a scrambled copy, never the password itself.</p>
+          </form>
+
+          <div class="form-card auth__card auth__done" data-auth-done hidden>
+            <span class="mk-bar__avatar auth__avatar" data-done-avatar aria-hidden="true"></span>
+            <h3 data-done-title></h3>
+            <p data-done-text></p>
+            <div class="auth__actions" data-done-actions>
+              <a class="btn btn--ink" href="index.html" data-done-next><span>Go to the auctions</span></a>
+              <button class="mk-link" type="button" data-signout>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="logo-mark logo-mark--lg"></span>
+        <p class="footer__tag">Bid early,<br /><em>bid often.</em></p>
+      </div>
+      <div>
+        <h4>Auctions</h4>
+        <p><a href="index.html#auctions">On the block</a><br /><a href="index.html#bids">Your bids</a><br /><a href="index.html#how">How it works</a></p>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <p><a href="login.html?next=index.html">Sign in</a><br /><a href="login.html?next=index.html&amp;mode=signup">Create account</a><br /><a href="admin.html" data-admin-link hidden>Admin</a></p>
+      </div>
+      <div>
+        <h4>The Club</h4>
+        <p>Princeton Tower Club<br />13 Prospect Avenue<br />Princeton, NJ</p>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true"><span>B</span><span>i</span><span>d</span><span>s</span></div>
+    <div class="container footer__base">
+      <span>Anonymous bidding · Live alerts</span>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js?v=cd8e7ca205"></script>
+  <script src="js/member.js?v=cd8e7ca205"></script>
+  <script src="js/site.js?v=cd8e7ca205"></script>
+  <script src="js/login.js?v=cd8e7ca205"></script>
+</body>
+</html>
